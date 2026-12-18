@@ -1,0 +1,591 @@
+// =============================================================================
+// SIAKAD STAI AL MANNAN - Theme Alignment for Moodle Boost
+// Matches siakadci4 design tokens (Light & Dark Mode)
+// =============================================================================
+
+:root,
+[data-theme="light"] {
+    --siakad-sidebar-bg: #1a2332;
+    --siakad-sidebar-hover: rgba(255, 255, 255, 0.06);
+    --siakad-sidebar-active: rgba(26, 187, 156, 0.14);
+    --siakad-sidebar-text: #7b8fa3;
+    --siakad-sidebar-text-hover: #c5d0dc;
+    --siakad-sidebar-text-active: #ffffff;
+    --siakad-sidebar-border: rgba(255, 255, 255, 0.08);
+
+    --siakad-primary: #1abb9c;
+    --siakad-primary-dk: #169f85;
+    --siakad-primary-lt: rgba(26, 187, 156, 0.1);
+
+    --siakad-body-bg: #f4f6f9;
+    --siakad-surface: #ffffff;
+    --siakad-surface-secondary: #f8fafc;
+    --siakad-text: #1e2633;
+    --siakad-text-secondary: #626d7d;
+    --siakad-text-muted: #7e8896;
+    --siakad-border: #e6e7eb;
+    --siakad-border-light: #eff0f3;
+    --siakad-input-bg: #ffffff;
+    --siakad-topbar-bg: rgba(255, 255, 255, 0.88);
+    --siakad-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --siakad-shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] {
+    --siakad-body-bg: #0f1623;
+    --siakad-surface: #1a2332;
+    --siakad-surface-secondary: #141d2b;
+    --siakad-text: #e6ebf2;
+    --siakad-text-secondary: #b3bccb;
+    --siakad-text-muted: #8a93a3;
+    --siakad-border: rgba(255, 255, 255, 0.1);
+    --siakad-border-light: rgba(255, 255, 255, 0.06);
+    --siakad-input-bg: #141d2b;
+    --siakad-topbar-bg: rgba(20, 29, 43, 0.88);
+    --siakad-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --siakad-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+// Base Typography & Body
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--siakad-body-bg);
+    color: var(--siakad-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#page,
+#page.drawers,
+#page.drawers .main-inner {
+    background-color: var(--siakad-body-bg);
+}
+
+// Links & Primary Accents
+a {
+    color: var(--siakad-primary);
+    &:hover {
+        color: var(--siakad-primary-dk);
+    }
+}
+
+.btn-primary {
+    background-color: var(--siakad-primary);
+    border-color: var(--siakad-primary-dk);
+    color: #fff;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover,
+    &:focus,
+    &:active {
+        background-color: var(--siakad-primary-dk) !important;
+        border-color: var(--siakad-primary-dk) !important;
+        color: #fff !important;
+        box-shadow: 0 4px 12px rgba(26, 187, 156, 0.25);
+    }
+}
+
+.btn-outline-primary {
+    color: var(--siakad-primary);
+    border-color: var(--siakad-primary);
+    border-radius: 6px;
+
+    &:hover {
+        background-color: var(--siakad-primary);
+        border-color: var(--siakad-primary);
+        color: #fff;
+    }
+}
+
+// =============================================================================
+// TOPBAR / NAVBAR (Matches Siakad Frosted Glass Topbar)
+// =============================================================================
+nav.navbar.fixed-top {
+    height: 56px;
+    background-color: var(--siakad-topbar-bg) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--siakad-border) !important;
+    box-shadow: none !important;
+    padding: 0 1rem;
+
+    .navbar-brand {
+        gap: 10px;
+        text-decoration: none;
+
+        .siakad-brand-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            object-fit: cover;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+            background: #fff;
+            padding: 1px;
+        }
+
+        .siakad-brand-text {
+            font-weight: 700;
+            font-size: 14.5px;
+            letter-spacing: -0.2px;
+            color: var(--siakad-text);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+
+            .siakad-brand-badge {
+                font-size: 10px;
+                font-weight: 700;
+                padding: 2px 6px;
+                border-radius: 4px;
+                background: var(--siakad-primary-lt);
+                color: var(--siakad-primary);
+                text-transform: uppercase;
+                letter-spacing: 0.4px;
+            }
+        }
+    }
+
+    .primary-navigation {
+        .navigation .nav-link {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--siakad-text-secondary);
+            border-radius: 6px;
+            padding: 6px 12px;
+            margin: 0 2px;
+            height: auto;
+            border-bottom: none !important;
+            transition: background-color 0.15s ease, color 0.15s ease;
+
+            &:hover {
+                color: var(--siakad-text);
+                background-color: var(--siakad-surface-secondary);
+            }
+
+            &.active {
+                color: var(--siakad-primary);
+                background-color: var(--siakad-primary-lt);
+                font-weight: 600;
+            }
+        }
+    }
+
+    // Theme Toggle Button
+    .siakad-theme-toggle {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid var(--siakad-border);
+        background: var(--siakad-surface);
+        color: var(--siakad-text-secondary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        margin-right: 6px;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+        &:hover {
+            background: var(--siakad-surface-secondary);
+            color: var(--siakad-primary);
+            border-color: var(--siakad-primary);
+        }
+
+        .theme-icon-light {
+            display: none;
+        }
+        .theme-icon-dark {
+            display: inline-flex;
+        }
+    }
+}
+
+[data-theme="dark"] nav.navbar.fixed-top {
+    .siakad-theme-toggle {
+        .theme-icon-light {
+            display: inline-flex;
+        }
+        .theme-icon-dark {
+            display: none;
+        }
+    }
+    .navbar-toggler-icon {
+        filter: invert(1);
+    }
+    .nav-link,
+    .icon,
+    .dropdown-toggle {
+        color: var(--siakad-text-secondary);
+        &:hover {
+            color: var(--siakad-text);
+        }
+    }
+}
+
+// =============================================================================
+// SIDEBAR / DRAWERS (Siakad Dark Slate #1a2332 Left Drawer)
+// =============================================================================
+#theme_boost-drawers-primary.drawer,
+#theme_boost-drawers-courseindex.drawer {
+    background-color: var(--siakad-sidebar-bg);
+    color: var(--siakad-sidebar-text);
+    border-right: 1px solid var(--siakad-sidebar-border);
+
+    .drawerheader {
+        border-bottom: 1px solid var(--siakad-sidebar-border);
+        .btn {
+            color: var(--siakad-sidebar-text-hover);
+            &:hover {
+                background-color: var(--siakad-sidebar-hover);
+                color: #fff;
+            }
+        }
+    }
+
+    .list-group-item,
+    .courseindex-item,
+    .courseindex-link,
+    .courseindex-chevron {
+        background-color: transparent !important;
+        color: var(--siakad-sidebar-text);
+        border-color: var(--siakad-sidebar-border);
+        border-radius: 6px;
+        transition: background-color 0.12s ease, color 0.12s ease;
+
+        &:hover {
+            background-color: var(--siakad-sidebar-hover) !important;
+            color: var(--siakad-sidebar-text-hover);
+        }
+    }
+
+    .courseindex-item.active,
+    .courseindex-item.pageitem,
+    .list-group-item.active {
+        background-color: var(--siakad-sidebar-active) !important;
+        color: var(--siakad-sidebar-text-active) !important;
+        font-weight: 500;
+        border-left: 3px solid var(--siakad-primary);
+
+        a,
+        .courseindex-link {
+            color: var(--siakad-sidebar-text-active) !important;
+        }
+    }
+
+    .courseindex-section-title .courseindex-link {
+        color: #c5d0dc;
+        font-weight: 600;
+    }
+}
+
+// Right Block Drawer
+#theme_boost-drawers-blocks.drawer {
+    background-color: var(--siakad-surface);
+    border-left: 1px solid var(--siakad-border);
+}
+
+// =============================================================================
+// CARDS, BLOCKS & COURSE CARDS
+// =============================================================================
+.card,
+.block,
+.dashboard-card,
+.course-section {
+    background-color: var(--siakad-surface);
+    border: 1px solid var(--siakad-border);
+    border-radius: 8px;
+    box-shadow: var(--siakad-shadow-sm);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--siakad-border-light);
+    font-weight: 600;
+}
+
+.secondary-navigation {
+    border-bottom: 1px solid var(--siakad-border);
+    background-color: var(--siakad-surface);
+    border-radius: 8px 8px 0 0;
+
+    .navigation .nav-tabs .nav-link {
+        color: var(--siakad-text-muted);
+        font-weight: 500;
+        border: none;
+        border-bottom: 2px solid transparent;
+
+        &:hover {
+            color: var(--siakad-text);
+        }
+
+        &.active {
+            color: var(--siakad-primary);
+            border-bottom-color: var(--siakad-primary);
+            font-weight: 600;
+        }
+    }
+}
+
+// Progress bars
+.progress-bar {
+    background-color: var(--siakad-primary);
+}
+
+// =============================================================================
+// DARK MODE COMPREHENSIVE OVERRIDES
+// =============================================================================
+[data-theme="dark"] {
+    #page-header h1,
+    .h1, .h2, .h3, .h4, .h5, .h6,
+    h1, h2, h3, h4, h5, h6 {
+        color: var(--siakad-text);
+    }
+
+    .text-muted,
+    .dimmed_text {
+        color: var(--siakad-text-muted) !important;
+    }
+
+    .bg-white,
+    .bg-light {
+        background-color: var(--siakad-surface) !important;
+        color: var(--siakad-text) !important;
+    }
+
+    .card,
+    .block,
+    .dashboard-card,
+    .course-section,
+    .activity-item,
+    .modal-content,
+    .dropdown-menu,
+    .popover,
+    .list-group-item {
+        background-color: var(--siakad-surface) !important;
+        border-color: var(--siakad-border) !important;
+        color: var(--siakad-text) !important;
+    }
+
+    .dropdown-item {
+        color: var(--siakad-text-secondary);
+        &:hover,
+        &:focus {
+            background-color: var(--siakad-surface-secondary);
+            color: var(--siakad-text);
+        }
+    }
+
+    .table {
+        color: var(--siakad-text);
+        th {
+            background-color: var(--siakad-surface-secondary);
+            color: var(--siakad-text-secondary);
+            border-color: var(--siakad-border);
+        }
+        td {
+            border-color: var(--siakad-border-light);
+            color: var(--siakad-text-secondary);
+        }
+    }
+
+    .form-control,
+    .custom-select,
+    select,
+    textarea,
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="search"],
+    input[type="number"] {
+        background-color: var(--siakad-input-bg) !important;
+        border-color: var(--siakad-border) !important;
+        color: var(--siakad-text) !important;
+
+        &:focus {
+            border-color: var(--siakad-primary) !important;
+            box-shadow: 0 0 0 3px var(--siakad-primary-lt) !important;
+        }
+    }
+
+    .btn-secondary,
+    .btn-outline-secondary {
+        background-color: var(--siakad-surface-secondary);
+        border-color: var(--siakad-border);
+        color: var(--siakad-text);
+
+        &:hover {
+            background-color: #222f44;
+            color: #fff;
+        }
+    }
+
+    .drawer-toggler .btn {
+        background-color: var(--siakad-surface);
+        color: var(--siakad-text);
+        border: 1px solid var(--siakad-border);
+    }
+
+    #page-footer,
+    .footer-popover {
+        background-color: var(--siakad-surface) !important;
+        color: var(--siakad-text-muted) !important;
+        border-top: 1px solid var(--siakad-border);
+    }
+}
+
+// =============================================================================
+// LOGIN PAGE (Matches siakadci4/app/Views/auth/login.php)
+// =============================================================================
+.pagelayout-login {
+    #page {
+        background: var(--siakad-body-bg) !important;
+        background-image: none !important;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px !important;
+    }
+
+    #page-content,
+    #region-main-box,
+    #region-main {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .login-wrapper {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-container {
+        position: relative;
+        width: 100%;
+        max-width: 420px;
+        background-color: var(--siakad-surface);
+        border: 1px solid var(--siakad-border);
+        border-radius: 14px;
+        padding: 32px 28px;
+        box-shadow: var(--siakad-shadow-md);
+        margin: 0 auto;
+    }
+
+    .siakad-auth-theme-btn {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        border: 1.5px solid var(--siakad-border);
+        background: var(--siakad-surface);
+        color: var(--siakad-text);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        transition: all 0.2s ease;
+
+        &:hover {
+            border-color: var(--siakad-primary);
+            transform: scale(1.04);
+        }
+    }
+
+    .siakad-auth-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 18px;
+        text-align: center;
+
+        img {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            background: var(--siakad-surface);
+            padding: 4px;
+        }
+
+        .brand-name {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--siakad-text);
+            letter-spacing: -0.3px;
+        }
+    }
+
+    .siakad-auth-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--siakad-text);
+        text-align: center;
+        margin-bottom: 4px;
+    }
+
+    .siakad-auth-subtitle {
+        font-size: 13.5px;
+        color: var(--siakad-text-muted);
+        text-align: center;
+        margin-bottom: 22px;
+    }
+
+    .login-form {
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--siakad-text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            height: 42px;
+            border-radius: 8px;
+            font-size: 14px;
+            border: 1.5px solid var(--siakad-border);
+            background-color: var(--siakad-input-bg);
+            color: var(--siakad-text);
+
+            &:focus {
+                border-color: var(--siakad-primary);
+                box-shadow: 0 0 0 3px var(--siakad-primary-lt);
+            }
+        }
+
+        #loginbtn {
+            width: 100%;
+            height: 40px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+    }
+
+    .login-form-forgotpassword {
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .login-divider {
+        border-top: 1px solid var(--siakad-border);
+        margin: 18px 0;
+    }
+
+    .siakad-auth-footer {
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px solid var(--siakad-border);
+        text-align: center;
+        font-size: 12px;
+        color: var(--siakad-text-muted);
+    }
+}
