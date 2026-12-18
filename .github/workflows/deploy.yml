@@ -17,7 +17,7 @@ jobs:
         uses: easingthemes/ssh-deploy@main
         with:
           SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_KEY }}
-          ARGS: "-rlgoDzvc -i"
+          ARGS: "-rltDzvc -i --no-owner --no-group --omit-dir-times"
           SOURCE: "./"
           REMOTE_HOST: ${{ secrets.VPS_HOST || '72.61.143.19' }}
           REMOTE_USER: ${{ secrets.VPS_USER || 'root' }}
@@ -26,6 +26,9 @@ jobs:
           EXCLUDE: "/.git/, /.github/, /config.php, /.htaccess"
           SCRIPT_AFTER: |
             TARGET_DIR="${{ secrets.VPS_TARGET_DIR || '/home/staialmannan/lms.staialmannan.ac.id/' }}"
+            chown -R staialmannan:staialmannan "$TARGET_DIR"
+            chown staialmannan:nobody "$TARGET_DIR"
+            chmod 750 "$TARGET_DIR"
             cd "$TARGET_DIR"
             /usr/local/apps/php83/bin/php admin/cli/purge_caches.php || true
             echo "LMS deploy & cache purge completed!"
