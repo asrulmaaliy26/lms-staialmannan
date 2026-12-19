@@ -56,8 +56,14 @@ body {
 
 #page,
 #page.drawers,
-#page.drawers .main-inner {
+#page.drawers .main-inner,
+#region-main {
     background-color: var(--siakad-body-bg);
+}
+
+#region-main {
+    background-color: transparent !important;
+    border: none !important;
 }
 
 // Links & Primary Accents
@@ -147,6 +153,22 @@ nav.navbar.fixed-top {
     }
 
     .primary-navigation {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        .navigation,
+        .nav-tabs {
+            display: flex;
+            align-items: center;
+            height: auto;
+            margin: 0;
+            border-bottom: none;
+        }
+        .navigation .nav-item {
+            display: flex;
+            align-items: center;
+            height: auto;
+        }
         .navigation .nav-link {
             font-size: 13.5px;
             font-weight: 500;
@@ -155,7 +177,8 @@ nav.navbar.fixed-top {
             padding: 6px 12px;
             margin: 0 2px;
             height: auto;
-            border-bottom: none !important;
+            line-height: 1.4;
+            border: none !important;
             transition: background-color 0.15s ease, color 0.15s ease;
 
             &:hover {
@@ -306,8 +329,13 @@ nav.navbar.fixed-top {
 
 .secondary-navigation {
     border-bottom: 1px solid var(--siakad-border);
-    background-color: var(--siakad-surface);
+    background-color: var(--siakad-surface) !important;
     border-radius: 8px 8px 0 0;
+
+    .navigation {
+        background-color: transparent !important;
+        border-bottom: none !important;
+    }
 
     .navigation .nav-tabs .nav-link {
         color: var(--siakad-text-muted);
@@ -359,12 +387,123 @@ nav.navbar.fixed-top {
     .course-section,
     .activity-item,
     .modal-content,
+    .modal-header,
+    .modal-body,
+    .modal-footer,
+    .moodle-dialogue-base .moodle-dialogue-wrap,
+    .moodle-dialogue-base .moodle-dialogue .moodle-dialogue-hd,
+    .moodle-dialogue-base .moodle-dialogue .moodle-dialogue-bd,
+    .moodle-dialogue-base .moodle-dialogue .moodle-dialogue-ft,
     .dropdown-menu,
     .popover,
     .list-group-item {
         background-color: var(--siakad-surface) !important;
         border-color: var(--siakad-border) !important;
         color: var(--siakad-text) !important;
+    }
+
+    .modal-content {
+        --bs-modal-bg: var(--siakad-surface);
+        --bs-modal-color: var(--siakad-text);
+        --bs-modal-border-color: var(--siakad-border);
+    }
+
+    .moodle-dialogue-base .moodle-dialogue-wrap {
+        border-radius: 10px !important;
+        box-shadow: var(--siakad-shadow-md) !important;
+        overflow: hidden;
+    }
+
+    .moodle-dialogue-base .moodle-dialogue .moodle-dialogue-hd .yui3-widget-buttons button.closebutton {
+        filter: invert(1);
+    }
+
+    // Quiz Attempt, Navigation & Review Dark Mode
+    .que .info {
+        background-color: var(--siakad-surface-secondary) !important;
+        border-color: var(--siakad-border) !important;
+        color: var(--siakad-text) !important;
+    }
+
+    .que .formulation {
+        background-color: var(--siakad-surface) !important;
+        border: 1px solid var(--siakad-border) !important;
+        color: var(--siakad-text) !important;
+        border-radius: 8px;
+    }
+
+    .que .outcome,
+    .que .comment {
+        background-color: var(--siakad-surface-secondary) !important;
+        border: 1px solid var(--siakad-border) !important;
+        color: var(--siakad-text) !important;
+        border-radius: 8px;
+    }
+
+    #mod_quiz_navblock .qnbutton {
+        background-color: var(--siakad-surface-secondary) !important;
+        border-color: var(--siakad-border) !important;
+        color: var(--siakad-text) !important;
+    }
+
+    #mod_quiz_navblock .qnbutton .thispageholder {
+        background-color: transparent !important;
+    }
+
+    #quiz-timer-wrapper #quiz-timer {
+        background-color: var(--siakad-surface-secondary) !important;
+        border-color: var(--siakad-border) !important;
+        color: var(--siakad-text) !important;
+    }
+
+    // Activity header, boxes & assignment info
+    .activity-header,
+    .activity-information,
+    .activity-dates,
+    .box.generalbox,
+    .modchoosercontainer .optionsummary {
+        background-color: var(--siakad-surface-secondary) !important;
+        border-color: var(--siakad-border) !important;
+        color: var(--siakad-text) !important;
+    }
+
+    // Course section titles, course cards & action icons
+    .sectionname,
+    .sectionname a,
+    .course-section-header h3,
+    .course-section-header a,
+    .course-card .coursename,
+    .modchoosercontainer .optionname {
+        color: var(--siakad-text) !important;
+    }
+
+    .course-card .categoryname,
+    .course-card .text-muted,
+    .modchoosercontainer .optioninfo {
+        color: var(--siakad-text-muted) !important;
+    }
+
+    .btn.btn-icon,
+    .aabtn,
+    .coursemenubtn,
+    .action-menu-trigger a,
+    .quickeditlink .icon,
+    .modal-header .close {
+        color: var(--siakad-text-secondary) !important;
+        &:hover {
+            color: var(--siakad-text) !important;
+        }
+    }
+
+    .modal-header .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+
+    // Invert dark monochrome timeline/activity icons
+    .timeline-event-list-item img.icon,
+    .activityiconcontainer img.activityicon {
+        filter: brightness(0) invert(1);
+        opacity: 0.85;
     }
 
     .dropdown-item {
@@ -376,17 +515,38 @@ nav.navbar.fixed-top {
         }
     }
 
-    .table {
-        color: var(--siakad-text);
+    .table,
+    .generaltable {
+        color: var(--siakad-text) !important;
+        --bs-table-color: var(--siakad-text);
+        --bs-table-bg: var(--siakad-surface);
+        --bs-table-striped-bg: var(--siakad-surface-secondary);
+        --bs-table-striped-color: var(--siakad-text);
+        --bs-table-hover-bg: #222f44;
+        --bs-table-border-color: var(--siakad-border);
+
         th {
-            background-color: var(--siakad-surface-secondary);
-            color: var(--siakad-text-secondary);
-            border-color: var(--siakad-border);
+            background-color: var(--siakad-surface-secondary) !important;
+            color: var(--siakad-text) !important;
+            border-color: var(--siakad-border) !important;
         }
         td {
-            border-color: var(--siakad-border-light);
-            color: var(--siakad-text-secondary);
+            background-color: var(--siakad-surface) !important;
+            border-color: var(--siakad-border-light) !important;
+            color: var(--siakad-text-secondary) !important;
         }
+    }
+
+    .table-striped > tbody > tr:nth-of-type(odd) > *,
+    .generaltable.table-striped tbody tr:nth-of-type(odd) > * {
+        background-color: var(--siakad-surface-secondary) !important;
+        color: var(--siakad-text) !important;
+    }
+
+    .table-striped > tbody > tr:nth-of-type(even) > *,
+    .generaltable.table-striped tbody tr:nth-of-type(even) > * {
+        background-color: var(--siakad-surface) !important;
+        color: var(--siakad-text-secondary) !important;
     }
 
     .form-control,
@@ -426,11 +586,91 @@ nav.navbar.fixed-top {
         border: 1px solid var(--siakad-border);
     }
 
-    #page-footer,
-    .footer-popover {
+    .secondary-navigation,
+    .secondary-navigation .navigation,
+    .secondary-navigation .navigation .nav-tabs,
+    .moremenu .nav-tabs {
         background-color: var(--siakad-surface) !important;
+        border-color: var(--siakad-border) !important;
+    }
+
+    .secondary-navigation .navigation .nav-tabs .nav-link,
+    .moremenu .nav-tabs .nav-link {
         color: var(--siakad-text-muted) !important;
-        border-top: 1px solid var(--siakad-border);
+        background-color: transparent !important;
+
+        &:hover,
+        &:focus {
+            background-color: var(--siakad-surface-secondary) !important;
+            color: var(--siakad-text) !important;
+            border-color: transparent !important;
+        }
+
+        &.active {
+            background-color: transparent !important;
+            color: var(--siakad-primary) !important;
+            border-bottom: 2px solid var(--siakad-primary) !important;
+        }
+    }
+
+    .nav-tabs .nav-link {
+        color: var(--siakad-text-secondary);
+        &:hover,
+        &:focus {
+            background-color: var(--siakad-surface-secondary) !important;
+            color: var(--siakad-text) !important;
+            border-color: var(--siakad-border) !important;
+        }
+        &.active {
+            background-color: var(--siakad-surface-secondary) !important;
+            color: var(--siakad-primary) !important;
+            border-color: var(--siakad-border) !important;
+        }
+    }
+
+    .page-item .page-link {
+        background-color: var(--siakad-surface) !important;
+        border-color: var(--siakad-border) !important;
+        color: var(--siakad-text) !important;
+        &:hover {
+            background-color: var(--siakad-surface-secondary) !important;
+        }
+    }
+
+    .page-item.active .page-link {
+        background-color: var(--siakad-primary) !important;
+        border-color: var(--siakad-primary) !important;
+        color: #fff !important;
+    }
+
+    .btn-light,
+    .alert-secondary,
+    .alert-light {
+        background-color: var(--siakad-surface-secondary) !important;
+        border-color: var(--siakad-border) !important;
+        color: var(--siakad-text) !important;
+    }
+
+    .modchooser .nav-tabs .nav-link.active {
+        background-color: var(--siakad-primary-lt) !important;
+        color: var(--siakad-primary) !important;
+        border-color: var(--siakad-primary) !important;
+    }
+
+    #page-footer,
+    .footer-popover,
+    .footer-content-popover,
+    .footer-content-popover .footer-section,
+    .footer-content-popover .logininfo,
+    .popover .popover-body {
+        background-color: var(--siakad-surface) !important;
+        color: var(--siakad-text) !important;
+        border-color: var(--siakad-border) !important;
+    }
+
+    .footer-content-popover a,
+    .popover a {
+        color: var(--siakad-primary) !important;
     }
 }
 
@@ -587,5 +827,96 @@ nav.navbar.fixed-top {
         text-align: center;
         font-size: 12px;
         color: var(--siakad-text-muted);
+    }
+}
+
+// =============================================================================
+// QUIZ PROCTORING (FULLSCREEN OVERLAY & VIOLATION BAR)
+// =============================================================================
+.siakad-proctor-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    background: var(--siakad-primary-lt);
+    border: 1px solid rgba(26, 187, 156, 0.35);
+    color: var(--siakad-text);
+    font-size: 13px;
+    font-weight: 500;
+
+    .siakad-violation-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        background: rgba(214, 57, 57, 0.14);
+        color: #ef4444;
+    }
+}
+
+.siakad-fs-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(15, 22, 35, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+
+    &[hidden] {
+        display: none !important;
+    }
+
+    .siakad-fs-card {
+        width: 100%;
+        max-width: 460px;
+        background: var(--siakad-surface);
+        color: var(--siakad-text);
+        border: 1px solid var(--siakad-border);
+        border-radius: 14px;
+        padding: 28px 24px;
+        text-align: center;
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+
+        .siakad-fs-icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--siakad-text);
+        }
+
+        p {
+            font-size: 13.5px;
+            color: var(--siakad-text-secondary);
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .siakad-fs-warning {
+            display: none;
+            margin-bottom: 14px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(214, 57, 57, 0.15);
+            border: 1px solid rgba(214, 57, 57, 0.4);
+            color: #f87171;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
     }
 }

@@ -98,3 +98,246 @@ require(['theme_boost/footer-popover'], function(FooterPopover) {
     FooterPopover.init();
 });
 {{/js}}
+<script>
+(function() {
+    if (!document.body || typeof M === 'undefined' || !M.cfg) {
+        return;
+    }
+
+    // 1. Quiz View page: show "Log Pelanggaran Ujian" button for Lecturers/Admins.
+    if (document.body.id === 'page-mod-quiz-view') {
+        var params = new URLSearchParams(window.location.search);
+        var cmid = params.get('id');
+        if (cmid) {
+            fetch(M.cfg.wwwroot + '/mod/quiz/violations.php?id=' + encodeURIComponent(cmid) + '&format=summary')
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    if (data && data.canview) {
+                        var target = document.querySelector('#region-main .quizattempt') || document.querySelector('#region-main [role="main"]');
+                        if (target) {
+                            var wrap = document.createElement('div');
+                            wrap.className = 'mt-3 mb-3';
+                            wrap.innerHTML = '<a href="' + M.cfg.wwwroot + '/mod/quiz/violations.php?id=' + encodeURIComponent(cmid) + '" class="btn btn-outline-danger btn-sm">&#128737;&#65039; Log Pelanggaran Ujian (' + (data.count || 0) + ')</a>';
+                            target.appendChild(wrap);
+                        }
+                    }
+                })
+                .catch(function() {});
+        }
+    }
+
+    // 2. Quiz Attempt page: enforce Fullscreen (unless SEB), block copy/paste/devtools, & auto-submit at 3 violations.
+    if (document.body.id === 'page-mod-quiz-attempt') {
+        var qparams = new URLSearchParams(window.location.search);
+        var attemptid = qparams.get('attempt');
+        var cmid = qparams.get('cmid') || '0';
+        if (!attemptid) {
+            return;
+        }
+
+        var isSEB = /SEB/i.test(navigator.userAgent || '');
+        var MAX_VIOLATIONS = 3;
+        var violationCount = 0;
+        var isNavigating = false;
+        var readyForMonitor = false;
+        var lastLogTime = 0;
+
+        // Mark internal quiz navigation/submit so it never logs false violations.
+        document.addEventListener('submit', function() { isNavigating = true; }, true);
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.closest && (e.target.closest('.qnbutton') || e.target.closest('#responseform input[type="submit"]') || e.target.closest('#responseform button[type="submit"]'))) {
+                isNavigating = true;
+            }
+        }, true);
+
+        // Block right-click, copy/cut/paste, and DevTools / print shortcuts during exam.
+        document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+        ['copy', 'cut', 'paste'].forEach(function(evt) {
+            document.addEventListener(evt, function(e) { e.preventDefault(); });
+        });
+        document.addEventListener('keydown', function(e) {
+            var k = (e.key || '').toLowerCase();
+            var mod = e.ctrlKey || e.metaKey;
+            if (e.key === 'F12' || (mod && e.shiftKey && ['i', 'j', 'c'].indexOf(k) !== -1) || (mod && ['c', 'v', 'x', 'u', 'p', 's'].indexOf(k) !== -1)) {
+                e.preventDefault();
+            }
+        });
+
+        // Inject Proctoring Status Bar.
+        var regionMain = document.querySelector('#region-main [role="main"]') || document.getElementById('region-main');
+        if (regionMain) {
+            var bar = document.createElement('div');
+            bar.id = 'siakad-proctor-bar';
+            bar.className = 'siakad-proctor-bar';
+            bar.innerHTML = '<span>&#128737;&#65039; Mode Pengawasan Quiz Aktif' + (isSEB ? ' (Safe Exam Browser)' : ' (Fullscreen Wajib • Maks 3 Pelanggaran)') + '</span>' +
+                '<span class="siakad-violation-badge">Pelanggaran: <strong id="siakad-violation-count">0</strong> / ' + MAX_VIOLATIONS + '</span>';
+            regionMain.insertBefore(bar, regionMain.firstChild);
+        }
+
+        // Inject Fullscreen Enforcement Overlay (skipped inside Safe Exam Browser).
+        var overlay = document.createElement('div');
+        overlay.id = 'siakad-fs-overlay';
+        overlay.className = 'siakad-fs-overlay';
+        overlay.innerHTML = '<div class="siakad-fs-card">' +
+            '<div class="siakad-fs-icon">&#128274;</div>' +
+            '<h3>Mode Layar Penuh Diperlukan</h3>' +
+            '<p>Selama mengerjakan kuis, Anda wajib berada dalam mode layar penuh. Berpindah tab, membuka aplikasi lain, atau keluar dari layar penuh akan dicatat. Jika mencapai <strong>' + MAX_VIOLATIONS + ' pelanggaran</strong>, jawaban Anda akan dikirim otomatis.</p>' +
+            '<div id="siakad-fs-warning" class="siakad-fs-warning"></div>' +
+            '<button type="button" id="siakad-enter-fs-btn" class="btn btn-primary btn-lg w-100">Aktifkan Layar Penuh &amp; Lanjutkan</button>' +
+            '</div>';
+        document.body.appendChild(overlay);
+
+        var enterBtn = document.getElementById('siakad-enter-fs-btn');
+        var warnBox = document.getElementById('siakad-fs-warning');
+
+        function updateCountUI(n) {
+            violationCount = n;
+            var countEl = document.getElementById('siakad-violation-count');
+            if (countEl) {
+                countEl.textContent = String(n);
+            }
+        }
+
+        function triggerAutoSubmit() {
+            isNavigating = true;
+            if (warnBox) {
+                warnBox.style.display = 'block';
+                warnBox.textContent = 'Batas pelanggaran (' + MAX_VIOLATIONS + '/' + MAX_VIOLATIONS + ') tercapai! Jawaban ujian Anda sedang dikirim otomatis...';
+            }
+            if (enterBtn) {
+                enterBtn.disabled = true;
+                enterBtn.textContent = 'Mengirim Jawaban Otomatis...';
+            }
+            overlay.removeAttribute('hidden');
+            setTimeout(function() {
+                var form = document.getElementById('responseform');
+                if (form) {
+                    var f1 = document.createElement('input');
+                    f1.type = 'hidden'; f1.name = 'finishattempt'; f1.value = '1';
+                    var f2 = document.createElement('input');
+                    f2.type = 'hidden'; f2.name = 'timeup'; f2.value = '1';
+                    form.appendChild(f1);
+                    form.appendChild(f2);
+                    form.submit();
+                }
+            }, 1200);
+        }
+
+        // Load persistent violation count from DB on page load.
+        fetch(M.cfg.wwwroot + '/mod/quiz/log_violation.php?action=count&attemptid=' + encodeURIComponent(attemptid) + '&sesskey=' + encodeURIComponent(M.cfg.sesskey))
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+                if (d && typeof d.count === 'number') {
+                    updateCountUI(d.count);
+                    if (d.count >= MAX_VIOLATIONS) {
+                        triggerAutoSubmit();
+                    }
+                }
+            })
+            .catch(function() {});
+
+        function updateOverlayVisibility() {
+            if (isSEB) {
+                overlay.setAttribute('hidden', 'hidden');
+                return;
+            }
+            var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+            if (isFs) {
+                overlay.setAttribute('hidden', 'hidden');
+            } else {
+                overlay.removeAttribute('hidden');
+            }
+        }
+
+        enterBtn.addEventListener('click', function() {
+            var el = document.documentElement;
+            var req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+            if (req) {
+                Promise.resolve(req.call(el)).then(function() {
+                    updateOverlayVisibility();
+                    readyForMonitor = true;
+                }).catch(function() {
+                    if (warnBox) {
+                        warnBox.style.display = 'block';
+                        warnBox.textContent = 'Browser belum mengizinkan layar penuh. Klik tombol di bawah sekali lagi.';
+                    }
+                });
+            } else {
+                overlay.setAttribute('hidden', 'hidden');
+                readyForMonitor = true;
+            }
+        });
+
+        setTimeout(function() { readyForMonitor = true; }, 1500);
+        updateOverlayVisibility();
+        setInterval(updateOverlayVisibility, 1000);
+
+        function logViolation(type, details) {
+            if (!readyForMonitor || isNavigating) {
+                return;
+            }
+            var now = Date.now();
+            if (now - lastLogTime < 1500) {
+                return;
+            }
+            lastLogTime = now;
+
+            updateCountUI(violationCount + 1);
+            if (warnBox) {
+                warnBox.style.display = 'block';
+                warnBox.textContent = 'Pelanggaran tercatat (' + violationCount + '/' + MAX_VIOLATIONS + '): ' + details;
+            }
+
+            var fd = new FormData();
+            fd.append('action', 'log');
+            fd.append('attemptid', attemptid);
+            fd.append('cmid', cmid);
+            fd.append('violationtype', type);
+            fd.append('details', details);
+            fd.append('sesskey', M.cfg.sesskey);
+
+            fetch(M.cfg.wwwroot + '/mod/quiz/log_violation.php', {
+                method: 'POST',
+                body: fd,
+                keepalive: true
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+                if (d && typeof d.count === 'number') {
+                    updateCountUI(d.count);
+                    if (d.count >= MAX_VIOLATIONS) {
+                        triggerAutoSubmit();
+                    }
+                }
+            })
+            .catch(function() {
+                if (violationCount >= MAX_VIOLATIONS) {
+                    triggerAutoSubmit();
+                }
+            });
+        }
+
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                logViolation('tab_switch', 'Mahasiswa berpindah tab atau meminimalkan browser');
+            }
+        });
+
+        window.addEventListener('blur', function() {
+            setTimeout(function() {
+                if (!document.hidden && !isNavigating) {
+                    logViolation('window_blur', 'Mahasiswa keluar dari jendela kuis / fokus berpindah');
+                }
+            }, 150);
+        });
+
+        document.addEventListener('fullscreenchange', function() {
+            var isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+            updateOverlayVisibility();
+            if (!isSEB && !isFs && readyForMonitor && !isNavigating) {
+                logViolation('exit_fullscreen', 'Mahasiswa keluar dari mode layar penuh (ESC)');
+            }
+        });
+    }
+})();
+</script>
